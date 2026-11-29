@@ -204,7 +204,7 @@ for (const f of FACULTY) {
 
 <section class="profile-section" id="innovation">
   <h2>Innovation</h2>
-  ${f.innovation.length ? `<div class="grid-2">${f.innovation.map(([t, d]) => `<div class="box orange"><h3>${t}</h3><p>${d}</p></div>`).join("")}</div>` : empty()}
+  ${f.innovation.length ? `<div class="grid-2">${f.innovation.map(([t, d]) => `<div class="box accent"><h3>${t}</h3><p>${d}</p></div>`).join("")}</div>` : empty()}
 </section>
 
 <section class="profile-section" id="gallery">
@@ -279,7 +279,7 @@ page("facilities/laboratories.html", {
 </div>
 <div class="grid-3">
   <a class="box action-box" href="@/facilities/lab-services.html"><h3>Analytical Services</h3><p>What we test — soil, plant, water, food, fertilizer, minerals and maps.</p><span>View services &rarr;</span></a>
-  <a class="box action-box orange" href="@/facilities/sample-submission.html"><h3>Submit Samples</h3><p>Sampling guidelines and the sample submission form.</p><span>Submission form &rarr;</span></a>
+  <a class="box action-box accent" href="@/facilities/sample-submission.html"><h3>Submit Samples</h3><p>Sampling guidelines and the sample submission form.</p><span>Submission form &rarr;</span></a>
   <a class="box action-box" href="@/facilities/fee-schedule.html"><h3>Fee Schedule</h3><p>Test packages, turnaround times and fees.</p><span>View fees &rarr;</span></a>
 </div>
 
@@ -316,7 +316,7 @@ ${SERVICES.map(([t, d, labs]) => `<div class="service"><h3>${t}</h3><p>${d}</p><
 
 <div class="grid-2" style="margin-top:36px">
   <div class="box"><h3>Who we serve</h3>${checks(["Farmers and orchardists", "Departments of Agriculture, Horticulture and Public Health Engineering", "Pollution control and environmental agencies", "Food processors, exporters and agri-input companies", "Consultants, engineers and EIA agencies", "Students and researchers"])}</div>
-  <div class="box orange"><h3>Quality</h3><p>Analyses follow standard methods (ICAR, BIS, APHA, ISO and AOAC where applicable) with reference materials and duplicate checks. The facility is working towards NABL accreditation.</p><h3>Turnaround</h3><p>Most routine tests are reported within 5–10 working days of receipt; advanced instrumental analyses may take longer.</p></div>
+  <div class="box accent"><h3>Quality</h3><p>Analyses follow standard methods (ICAR, BIS, APHA, ISO and AOAC where applicable) with reference materials and duplicate checks. The facility is working towards NABL accreditation.</p><h3>Turnaround</h3><p>Most routine tests are reported within 5–10 working days of receipt; advanced instrumental analyses may take longer.</p></div>
 </div>
 <p class="center" style="margin-top:36px"><a class="btn-outline" href="@/facilities/sample-submission.html">Submit Samples</a></p>`,
 });
