@@ -153,7 +153,7 @@ export const FACULTY = [
   },
   {
     slug: "shakeel-ahmad-mir", scholar: "https://scholar.google.com/citations?user=ni-UHZIAAAAJ", name: "Dr. Shakeel Ahmad Mir", rank: "Professor",
-    photo: "", email: "drshakeelsoils@skuastkashmir.ac.in", phone: "+91-7006163072",
+    photo: "shakeel-ahmad-mir.jpg", email: "drshakeelsoils@skuastkashmir.ac.in", phone: "+91-7006163072",
     specialization: ["Soil Chemistry", "Nitrogen Dynamics", "Elemental Analysis"], // TODO confirm
     bio: "Dr. Shakeel Ahmad Mir's research covers nitrogen pollution of soil and water under rice cultivation and the development of liquid foliar fertilizers.",
     projects: [
