@@ -11,6 +11,7 @@
 //  Run:  node tools/generate.mjs
 // =============================================================
 import fs from "node:fs";
+import crypto from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { NAV, SITE, IMG, build } from "./build.mjs";
@@ -90,7 +91,9 @@ const table = (heads, rows, cls = "") =>
 const personLink = (name) => (NAME_TO_SLUG[name] ? `<a href="@/people/faculty/${NAME_TO_SLUG[name]}.html">${name}</a>` : name);
 const plainName = (n) => n.replace(/^Dr\.\s*/, "");
 const scholarSearch = (n) => `https://scholar.google.com/citations?view_op=search_authors&mauthors=${encodeURIComponent(plainName(n) + " SKUAST")}`;
-const photoSrc = (f) => (f.photo ? `@/assets/img/faculty/${f.photo}` : "@/assets/img/avatar.svg");
+// ?v=<hash> changes whenever the photo file changes, so browsers never show a stale copy
+const fileVer = (rel) => crypto.createHash("md5").update(fs.readFileSync(path.join(ROOT, rel))).digest("hex").slice(0, 8);
+const photoSrc = (f) => (f.photo ? `@/assets/img/faculty/${f.photo}?v=${fileVer(`assets/img/faculty/${f.photo}`)}` : "@/assets/img/avatar.svg");
 const order = [...FACULTY].sort((a, b) => (b.head ? 1 : 0) - (a.head ? 1 : 0) || plainName(a.name).localeCompare(plainName(b.name)));
 const surname = (n) => plainName(n).split(" ").pop().toLowerCase();
 
