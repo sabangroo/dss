@@ -18,7 +18,7 @@
 export const FACULTY = [
   {
     slug: "javid-a-sofi", scholar: "https://scholar.google.com/citations?user=h5uAyzsAAAAJ", name: "Dr. Javid A. Sofi", rank: "Head of the Department", head: true,
-    photo: "", email: "ahmadsofi12@gmail.com", phone: "",
+    photo: "javid-a-sofi.jpg", email: "ahmadsofi12@gmail.com", phone: "",
     specialization: ["Soil Fertility", "Nano-fertilizers", "Residue & Food Analysis"], // TODO confirm
     bio: "Dr. Javid A. Sofi heads the Division of Soil Science. His work on nano-nutrient formulations for apple has produced a filed patent.",
     projects: [],
@@ -34,7 +34,7 @@ export const FACULTY = [
   },
   {
     slug: "aziz-mujtaba", scholar: "https://scholar.google.com/citations?user=SBzOakUAAAAJ", name: "Dr. Aziz Mujtaba", rank: "Associate Professor",
-    photo: "", email: "mujtaba230@skuastkashmir.ac.in", phone: "",
+    photo: "aziz-mujtaba.jpg", email: "mujtaba230@skuastkashmir.ac.in", phone: "",
     specialization: ["Soil Microbiology", "Molecular Biology", "Biofertilizers"], // TODO confirm
     bio: "Dr. Aziz Mujtaba works on soil microbial communities, functional genes, enzyme activities and biofertilizer strains.",
     projects: [],
@@ -47,7 +47,7 @@ export const FACULTY = [
   },
   {
     slug: "inayat-mustafa-khan", scholar: "https://scholar.google.com/citations?user=qjXHB70AAAAJ", name: "Dr. Inayat Mustafa Khan", rank: "Professor",
-    photo: "", email: "khan_inayat@rediffmail.com", phone: "",
+    photo: "inayat-mustafa-khan.jpg", email: "khan_inayat@rediffmail.com", phone: "",
     specialization: ["Environmental Soil Science", "Heavy Metal Remediation", "Water Quality"], // TODO confirm
     bio: "Dr. Inayat Mustafa Khan's research covers waste-water use in agriculture and low-cost adsorbents for removing heavy metals, and he leads one of the Division's largest farmer-training programmes.",
     projects: [
@@ -68,7 +68,7 @@ export const FACULTY = [
   },
   {
     slug: "javid-a-bhat", scholar: "https://scholar.google.com/citations?user=diIx8UQAAAAJ", name: "Dr. Javid A. Bhat", rank: "Professor",
-    photo: "", email: "bhatjavid@gmail.com", phone: "",
+    photo: "javid-a-bhat.jpg", email: "bhatjavid@gmail.com", phone: "",
     specialization: ["Soil, Water & Plant Analysis", "Analytical Instrumentation"], // TODO confirm
     bio: "Dr. Javid A. Bhat works on advanced soil, water and plant-tissue analysis and has coordinated DST-SERB training programmes on analytical instrumentation for soil health.",
     projects: [],
@@ -84,7 +84,7 @@ export const FACULTY = [
   },
   {
     slug: "shabir-ahmed-bangroo", scholar: "https://scholar.google.com/citations?user=NmSSu54AAAAJ", name: "Dr. Shabir Ahmed Bangroo", rank: "Professor",
-    photo: "", email: "shabir@skuastkashmir.ac.in", phone: "", website: "https://shabir.netlify.app/",
+    photo: "shabir-ahmed-bangroo.jpg", email: "shabir@skuastkashmir.ac.in", phone: "", website: "https://shabir.netlify.app/",
     specialization: ["Pedology", "Remote Sensing & GIS", "Digital Soil Mapping", "Soil Carbon"],
     roles: ["Nodal Officer, KESAR – SKUAST Kashmir", "Nodal Officer, RuDRA – SKUAST Kashmir", "Lead, Soil Information System (HADP Project 19)"],
     bio: "Dr. Shabir Ahmed Bangroo leads the J&K Soil & Land Resource Information System. His work spans digital soil mapping, land-use dynamics, carbon footprinting and satellite-based farm intelligence, and he founded the startup Farm Health Technology.",
@@ -124,7 +124,7 @@ export const FACULTY = [
   },
   {
     slug: "shahnawaz-rasool", scholar: "https://scholar.google.com/citations?user=ZhFLi8EAAAAJ", name: "Dr. Shahnawaz Rasool", rank: "Associate Professor",
-    photo: "", email: "srdarskuastk@gmail.com", phone: "",
+    photo: "shahnawaz-rasool.jpg", email: "srdarskuastk@gmail.com", phone: "",
     specialization: ["Cropping Systems", "Nutrient Management", "Food Security"], // TODO confirm
     bio: "Dr. Shahnawaz Rasool has led large externally funded projects on food security for tribal farmers, protected cultivation of high-value horticultural crops and the international Cereal Systems Initiative for South Asia.",
     projects: [
@@ -137,7 +137,7 @@ export const FACULTY = [
   },
   {
     slug: "shaista-nazir", scholar: "https://scholar.google.com/citations?user=7z3GOLAAAAAJ", name: "Dr. Shaista Nazir", rank: "Assistant Professor",
-    photo: "", email: "drshaista.shy@gmail.com", phone: "",
+    photo: "shaista-nazir.jpg", email: "drshaista.shy@gmail.com", phone: "",
     specialization: ["Soil Quality", "Natural Farming"], // TODO confirm
     bio: "Dr. Shaista Nazir studies soil quality and the impact of natural farming on soil health, crop yield and livelihoods, and coordinates national training programmes on soil quality analysis.",
     projects: [
@@ -169,7 +169,7 @@ export const FACULTY = [
   },
   {
     slug: "subhash-chand", scholar: "https://scholar.google.com/citations?user=iKxgAIUAAAAJ", name: "Dr. Subhash Chand", rank: "Professor",
-    photo: "", email: "subhashchandm1@gmail.com", phone: "",
+    photo: "subhash-chand.jpg", email: "subhashchandm1@gmail.com", phone: "",
     specialization: ["Soil Science"], // TODO add specialization
     bio: "Dr. Subhash Chand is a Professor of Soil Science and the Division's most prolific author of books, with 28 books to his credit.",
     projects: [],
@@ -178,7 +178,7 @@ export const FACULTY = [
   },
   {
     slug: "uzma-bashir", scholar: "", name: "Dr. Uzma Bashir", rank: "Professor",
-    photo: "", email: "ruzmass@gmail.com", phone: "",
+    photo: "uzma-bashir.jpg", email: "ruzmass@gmail.com", phone: "",
     specialization: ["Soil Test Crop Response (STCR)", "Soil Fertility"], // TODO confirm
     bio: "Dr. Uzma Bashir works on soil test–based fertilizer recommendations under the ICAR All India Coordinated Research Project on Soil Test Crop Response.",
     projects: [
