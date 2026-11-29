@@ -8,3 +8,9 @@ desktop.ini
 
 # Dependencies
 node_modules/
+
+# Original photos kept locally (processed copies live in assets/img/faculty)
+/*.jpg
+/*.jpeg
+/*.png
+/*.webp
