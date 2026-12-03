@@ -168,7 +168,7 @@ for (const f of FACULTY) {
 <section class="profile-section" id="research">
   <h2>Research</h2>
   <h3>Projects</h3>
-  ${f.projects.length ? `<ul class="project-list">${f.projects.map((x) => `<li><strong>${esc(x.title)}</strong><span>${esc(x.agency)} · ${x.period} · ${x.role === "PI" ? "Principal Investigator" : x.role}</span></li>`).join("")}</ul>` : empty("Project details will be added soon.")}
+  ${f.projects.length ? `<ul class="project-list">${f.projects.map((x) => `<li><strong>${esc(x.title)}</strong><span>${[esc(x.agency), x.period, x.role === "PI" ? "Principal Investigator" : x.role].filter(Boolean).join(" · ")}</span></li>`).join("")}</ul>` : empty("Project details will be added soon.")}
 
   <h3>Publications</h3>
   <div class="stats stats-6">
@@ -182,6 +182,8 @@ for (const f of FACULTY) {
   <h4>Recent publications</h4>
   ${pubs.length ? `<ol class="pub-list">${pubs.map((w) => `<li>${cite(w, f)}</li>`).join("")}</ol>` : empty("Recent publications will be added soon.")}
   <p class="source-note">${fromScholar ? "Recent publications from Google Scholar and OpenAlex (an open index of scholarly journals)." : "Recent publications compiled from OpenAlex, an open index of scholarly journals."} For the complete list see ${f.scholar ? `the <a href="${f.scholar}" target="_blank" rel="noopener">Google Scholar profile</a>` : `<a href="${scholarSearch(f.name)}" target="_blank" rel="noopener">Google Scholar</a>`}.</p>
+
+  ${f.bookList?.length ? `<h4>Books authored / edited (${f.bookList.length})</h4><ol class="pub-list" reversed>${[...f.bookList].reverse().map(([year, authors, title, publisher]) => `<li>${esc(authors)} (${year}). <em>${esc(title)}</em>. ${esc(publisher)}.</li>`).join("")}</ol>` : ""}
 
   <h3>Project staff</h3>
   ${f.projectStaff?.length ? table(["Name", "Position", "Project"], f.projectStaff) : empty("Project staff (JRF, SRF, Research Associates) will be listed here.")}
@@ -450,8 +452,9 @@ page("facilities/soil-information-system.html", {
 const allProj = FACULTY.flatMap((f) => f.projects.map((p) => ({ ...p, f })));
 const endYear = (p) => (/ongoing/i.test(p.period) ? 9999 : Number("20" + (p.period.match(/–(\d{2})$/) || [])[1]) || 0);
 const ongoing = allProj.filter((p) => endYear(p) >= 2026).sort((a, b) => endYear(b) - endYear(a));
-const done = allProj.filter((p) => endYear(p) < 2026).sort((a, b) => endYear(b) - endYear(a));
-const projList = (list) => `<ul class="project-list">${list.map((p) => `<li><strong>${esc(p.title)}</strong><span>${esc(p.agency)} · ${p.period} · PI: <a href="@/people/faculty/${p.f.slug}.html">${p.f.name}</a></span></li>`).join("")}</ul>`;
+const done = allProj.filter((p) => p.period && endYear(p) < 2026).sort((a, b) => endYear(b) - endYear(a));
+const undated = allProj.filter((p) => !p.period);
+const projList = (list) => `<ul class="project-list">${list.map((p) => `<li><strong>${esc(p.title)}</strong><span>${[esc(p.agency), p.period, `${p.role && p.role !== "PI" ? esc(p.role) : "PI"}: <a href="@/people/faculty/${p.f.slug}.html">${p.f.name}</a>`].filter(Boolean).join(" · ")}</span></li>`).join("")}</ul>`;
 page("research/projects.html", {
   title: "Research", crumbs: [["Research", "research/index.html"], ["Research"]],
   body: `<h1 class="page-title">Research Projects</h1>
@@ -466,6 +469,7 @@ page("research/projects.html", {
 ${projList(ongoing)}
 <h2 class="section-h">Completed projects</h2>
 ${projList(done)}
+${undated.length ? `<h2 class="section-h">Other projects</h2>\n${projList(undated)}` : ""}
 <p class="muted">Projects span all six <a href="@/research/program-areas.html">program areas</a>. See individual <a href="@/people/faculty.html">faculty profiles</a> for details.</p>`,
 });
 
