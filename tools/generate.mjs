@@ -183,10 +183,10 @@ for (const f of FACULTY) {
   ${pubs.length ? `<ol class="pub-list">${pubs.map((w) => `<li>${cite(w, f)}</li>`).join("")}</ol>` : empty("Recent publications will be added soon.")}
   <p class="source-note">${fromScholar ? "Recent publications from Google Scholar and OpenAlex (an open index of scholarly journals)." : "Recent publications compiled from OpenAlex, an open index of scholarly journals."} For the complete list see ${f.scholar ? `the <a href="${f.scholar}" target="_blank" rel="noopener">Google Scholar profile</a>` : `<a href="${scholarSearch(f.name)}" target="_blank" rel="noopener">Google Scholar</a>`}.</p>
 
-  ${f.bookList?.length ? `<h4>Books authored / edited (${f.bookList.length})</h4><ol class="pub-list" reversed>${[...f.bookList].reverse().map(([year, authors, title, publisher]) => `<li>${esc(authors)} (${year}). <em>${esc(title)}</em>. ${esc(publisher)}.</li>`).join("")}</ol>` : ""}
+  ${f.bookList?.length ? `<h4>Books authored / edited (${f.bookList.length})</h4><ol class="pub-list" reversed>${[...f.bookList].reverse().map(([year, authors, title, publisher]) => `<li>${esc(authors)}${year ? ` (${year})` : ""}. <em>${esc(title)}</em>.${publisher ? ` ${esc(publisher)}.` : ""}</li>`).join("")}</ol>` : ""}
 
   <h3>Project staff</h3>
-  ${f.projectStaff?.length ? table(["Name", "Position", "Project"], f.projectStaff) : empty("Project staff (JRF, SRF, Research Associates) will be listed here.")}
+  ${f.projectStaff?.length ? `<ul class="item-list">${f.projectStaff.map(([n, d]) => `<li><strong>${esc(n)}</strong><span>${esc(d)}</span></li>`).join("")}</ul>` : empty("Project staff (JRF, SRF, Research Associates) will be listed here.")}
 </section>
 
 <section class="profile-section" id="teaching">
@@ -201,7 +201,9 @@ for (const f of FACULTY) {
 
 <section class="profile-section" id="extension">
   <h2>Extension</h2>
-  ${f.extension.length ? `<ul class="item-list">${f.extension.map(([t, d]) => `<li><strong>${t}</strong><span>${d}</span></li>`).join("")}</ul>` : empty()}
+  ${f.extension.length ? `<ul class="item-list">${f.extension.map(([t, d]) => `<li><strong>${t}</strong><span>${d}</span></li>`).join("")}</ul>` : f.lectures?.length || f.pamphlets?.length ? "" : empty()}
+  ${f.lectures?.length ? `<h3>Lectures delivered</h3>${table(["Title", "Programme / venue", "Date"], f.lectures.map((r) => r.map(esc)))}` : ""}
+  ${f.pamphlets?.length ? `<h3>Pamphlets published</h3>${checks(f.pamphlets.map(esc))}` : ""}
 </section>
 
 <section class="profile-section" id="innovation">
